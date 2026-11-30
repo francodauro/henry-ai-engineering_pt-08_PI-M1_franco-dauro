@@ -598,3 +598,84 @@ Si, estoy de acuerdo, una única y primera vez el concepto de holdout.
   ("Resultados finales" y la viñeta "Score por lote" de Evals), y esa viñeta ahora define `dev`, que no
   estaba definido.
 - No cambia código, datos, prompts ni decisiones: no hay entrada nueva en DECISIONES.md ni en el CHANGELOG.
+
+---
+
+## Reescritura del README con estructura de paper (30/11/2026)
+
+El alumno decidió que no le gustaba el README: quería una estructura tradicional y lineal, como la de un
+paper, fácil de navegar con un índice y vínculos internos. Propuso las secciones (título, autor y fecha,
+resumen, tutorial, introducción, materiales y métodos, resultados) y preguntó si faltaba algo de la guía
+del PI. La IA revisó la consigna y señaló que faltaba dónde explicar los porqués que el PI pide ("técnica
+elegida y por qué", "qué se probó, qué falló y por qué quedó la final", "decisiones técnicas", el ejemplo
+adversarial con "por qué"). Propuso agregar Discusión y conclusiones, Referencias y un Anexo con el
+cumplimiento de la consigna, y armó un índice detallado. El alumno lo aprobó, pidió que el contexto diga
+que es la primera entrega del curso, eligió la fecha del commit final para el encabezado y pidió registrar
+el prompt mejorado. La IA lo redactó con esas decisiones:
+
+```text
+## Contexto
+Repo `henry-ai-engineering_pt-08_PI-M1_franco-dauro`, Proyecto Integrador del Módulo 1 de AI Engineering
+(Henry, cohorte Pt08): triage de consultas de soporte de Nubbix. El proyecto está terminado (pasos 0 a 7
+y la corrección del README del 27/11, `06cb761`, 123 tests). El README actual tiene un resumen arriba y
+una historia "paso por paso" abajo: usa términos antes de definirlos y obliga a saltar de un lado a otro.
+Lo va a leer un humano, mi profesor, que no conoce mi forma de trabajar ni los nombres internos.
+
+## Tarea
+Reescribir `README.md` con una estructura de paper, lineal y fácil de navegar por índice y vínculos
+internos. El lector puede leerlo de corrido o saltar partes.
+
+## Estructura (índice aprobado)
+- Título. Autor (Franco D'auro) y fecha (la del commit final).
+- Resumen: un bloque de texto, sin vínculos. Objetivo, contexto, un resumen técnico mínimo de lo
+  construido, el resultado principal y las habilidades logradas.
+- Índice con vínculos internos.
+- 1. Instalación, uso y ejemplos: requisitos, instalación en Windows 11 / PowerShell, uso de la CLI,
+  los dos ejemplos reales del 26/11 (consulta normal, código 0; bloqueada, código 6) con su JSON y su
+  línea de métricas, códigos de salida, cómo correr los tests y las evaluaciones (cuáles cuestan plata).
+- 2. Introducción: contexto personal (es la primera entrega del curso de AI Engineering de Henry; mi
+  primer proyecto de IA; gastar menos de USD 5), el problema de Nubbix y el objetivo del proyecto.
+- 3. Materiales y métodos: stack; proveedores y parámetros; estructura de carpetas y función de cada
+  archivo; cómo se conectan las piezas; errores, costo y métricas; contrato; prompting; seguridad; formas
+  de evaluación (dataset dev/holdout, métricas, criterios fijados antes de correr, suite adversarial,
+  comparativa de modelos como extra credit); cantidad de pruebas; método de trabajo con IA (las ocho
+  etapas con sus commits y los prompts en docs/prompts_ia.md).
+- 4. Resultados: prompts creados, contrato creado, medidas de seguridad creadas y los resultados de cada
+  prueba (línea base, few-shot, v4 con guardrails, adversarial, comparativa, configuración final).
+- 5. Discusión y conclusiones: por qué quedó v4, por qué Gemini sigue como primario, el ejemplo
+  adversarial concreto, decisiones técnicas principales, limitaciones, lo aprendido y conclusiones.
+- 6. Referencias.
+- Anexo A: cómo se cumple la consigna (cada entregable y punto del checklist con su vínculo).
+
+## Reglas de redacción
+- Cada término se define una sola vez, en su primera aparición (holdout, few-shot, tool calling,
+  guardrail…). El resumen y la sección 1 usan lenguaje común.
+- Las conclusiones de cada evaluación son mías: se conservan con su sentido, en primera persona.
+- Cada número se verifica contra evals/reporte.md, evals/adversarial_reporte.md, evals/comparativa.md
+  y prompts/CHANGELOG.md. No se agrega ningún resultado nuevo.
+- Los detalles finos quedan en los reportes enlazados; el README no los copia enteros.
+- Español rioplatense, oraciones cortas, tablas donde ayuden a comparar.
+
+## Fuera de alcance
+Cambios de código, de datos, de prompts o de decisiones; corridas nuevas; llamadas a APIs.
+
+## Terminado cuando
+- El README sigue el índice aprobado, con todos los vínculos internos funcionando en GitHub.
+- No hay términos usados antes de definirse.
+- Cubre todo lo que pide el PI para el README.
+- Pasan los 123 tests (no cambian, pero se corren igual).
+```
+
+**Cómo influyó en el README**
+- La estructura (resumen, instalación, introducción, materiales y métodos, resultados) fue del alumno. La IA
+  sumó Discusión y conclusiones, Referencias y el Anexo A para cubrir los porqués que pide la consigna.
+- La historia "paso por paso" se repartió: los métodos en la sección 3, los datos en la 4 y las conclusiones
+  de cada etapa en la 5, conservando las del alumno. "Los pasos" quedaron explicados en 3.11, como método de
+  trabajo con IA.
+- Cada término se define en su primera aparición (token, LLM, contrato, tool calling, prompt, few-shot,
+  guardrail, regex, dev y holdout, entre otros) y se usa "control de entrada / de salida" en lugar de
+  "compuerta".
+- Al verificar los números, la IA encontró que el README anterior redondeaba a 98 % el global de `triage_v1`
+  (39/40 = 97,5 %) y que la afirmación sobre el contrato podía ser más precisa: en las 742 respuestas
+  registradas en `data/metrics.jsonl`, el contrato se cumplió al primer intento. Se corrigieron las dos.
+- No cambia código, datos, prompts ni decisiones.
