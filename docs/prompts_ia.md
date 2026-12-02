@@ -679,3 +679,29 @@ Cambios de código, de datos, de prompts o de decisiones; corridas nuevas; llama
   (39/40 = 97,5 %) y que la afirmación sobre el contrato podía ser más precisa: en las 742 respuestas
   registradas en `data/metrics.jsonl`, el contrato se cumplió al primer intento. Se corrigieron las dos.
 - No cambia código, datos, prompts ni decisiones.
+
+---
+
+## Corrección del README: criterio de la comparativa de modelos (01/12/2026)
+
+Al releer el README, el alumno marcó que la tabla del criterio de la comparativa se prestaba a confusión.
+Se registran sus mensajes tal como los escribió:
+
+```text
+En el punto 3.9.5 dice que ganó luna? La primera columna de la tabla mezcla letras y números
+```
+
+```text
+¿Te parece bien así? Sí
+```
+
+**Cómo influyó en el README**
+- La columna "Tipo" decía "Gana" para las condiciones que demostrarían que `gpt-6-luna` es mejor, y se leía
+  como un resultado. La primera columna mezclaba 1 a 5 y A a C sin decir que eran dos grupos con reglas
+  distintas.
+- En 3.9.5 y 4.8 la tabla se separó en dos: **Requisitos** (R1 a R5, hay que cumplir los cinco) y
+  **Ventajas** (V1 a V3, alcanza con una). La conclusión de 4.8 dice qué requisito falló y por qué la
+  ventaja V3 no alcanza; 5.2 nombra el requisito R4.
+- Una línea en 3.9.5 avisa que `evals/comparativa.md` y D-45 usan la numeración original (1 a 5 y A a C).
+  Esos archivos no se cambian, porque registran lo que se decidió en su momento.
+- No cambia código, datos, prompts ni decisiones.
