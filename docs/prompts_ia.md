@@ -725,3 +725,26 @@ Actualizá la fecha del readme siempre al último commit
 - La fecha del encabezado pasa a la del último commit (01/12/2026). Regla del alumno: se actualiza en cada
   commit que cambie el README.
 - No cambia código, datos, prompts ni decisiones.
+
+---
+
+## Corrección del README: tabla de medidas de seguridad (01/12/2026)
+
+Mensajes del alumno, tal como los escribió:
+
+```text
+la sección 4.3 tiene una tabla cuya última fila no se entiende
+```
+
+```text
+estoy de acuerdo
+```
+
+**Cómo influyó en el README**
+- La última fila de la tabla de 4.3 tenía vacías las dos primeras celdas (era la continuación del control de
+  salida) y la tabla mostraba nombres internos de reglas sin explicarlos.
+- La IA propuso, y el alumno aprobó, una tabla con columnas "Capa / Qué busca / Qué hace / Dónde": el control de
+  salida en dos filas completas (corrección y revisión) y cada regla explicada en palabras, con su nombre entre
+  paréntesis.
+- La fecha del encabezado sigue en 01/12/2026, el día de este commit.
+- No cambia código, datos, prompts ni decisiones.

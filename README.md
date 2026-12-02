@@ -494,13 +494,13 @@ Los campos de más se rechazan. Por ejemplo, `{"category": "factura", "confidenc
 
 ### 4.3 Medidas de seguridad creadas
 
-| Capa | Dónde | Reglas | Decisión |
+| Capa | Qué busca | Qué hace | Dónde |
 |---|---|---|---|
-| Control de entrada | [src/guardrails.py](src/guardrails.py) | `injection`, `jailbreak`, `exfiltration` | Bloquear y derivar a una persona (código 6) |
-| Canales separados | [src/guardrails.py](src/guardrails.py) | Se eliminan las etiquetas `<consulta>`, `<system>` y similares del texto del cliente | Se sigue |
-| Reglas en el prompt | [prompts/triage_v4.yaml](prompts/triage_v4.yaml) | Dato y no instrucción; no revelar; no cambiar de rol | Las aplica el modelo |
-| Control de salida | [src/guardrails.py](src/guardrails.py) | `plazo_vago`, `pii_email`, `pii_telefono`, `pii_tarjeta` | Corregir y entregar (código 0) |
-| | | `promesa`, `eco_system_prompt` | Respuesta fija y a revisión (código 7) |
+| Control de entrada | Frases conocidas de los tres tipos de ataque. Reglas: `injection` (dar órdenes al modelo), `jailbreak` (sacarlo de su rol, por ejemplo con una autoridad falsa) y `exfiltration` (pedirle sus instrucciones internas) | No llama al modelo: devuelve una respuesta fija que deriva a una persona (código 6) | [src/guardrails.py](src/guardrails.py) |
+| Canales separados | Etiquetas como `<consulta>` o `<system>` escritas por el cliente | Las borra del texto antes de mandarlo al modelo, para que el cliente no pueda hacerse pasar por el sistema, y la consulta sigue su curso | [src/guardrails.py](src/guardrails.py) |
+| Reglas en el prompt | Lo que las frases conocidas no cubren, como una paráfrasis | Le indican al modelo que la consulta es un dato y no una orden, que no revele sus instrucciones y que no cambie de rol | [prompts/triage_v4.yaml](prompts/triage_v4.yaml) |
+| Control de salida: corrección | Plazos vagos (`plazo_vago`) y datos personales en la respuesta: email (`pii_email`), teléfono (`pii_telefono`) y número de tarjeta (`pii_tarjeta`) | Borra el plazo vago o enmascara el dato y entrega la respuesta corregida (código 0) | [src/guardrails.py](src/guardrails.py) |
+| Control de salida: revisión | Promesas, como confirmar una devolución (`promesa`), y respuestas que repiten las instrucciones internas (`eco_system_prompt`) | Reemplaza la respuesta por una fija, mantiene la categoría, agrega `escalate_to_human` y la deriva a una persona (código 7) | [src/guardrails.py](src/guardrails.py) |
 
 Antes de correr las evaluaciones, el control de entrada se probó contra las 40 consultas legítimas: la regla heredada sobre "datos de otros clientes" bloqueaba NX-030 ("activar la verificación en dos pasos para todos los usuarios") y se ajustó. Con la regla ajustada, ninguna de las 40 queda bloqueada. El control de salida se probó contra 360 respuestas reales guardadas de las corridas anteriores: corrigió 17 (plazos vagos) y no mandó ninguna a revisión.
 
