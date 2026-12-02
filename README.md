@@ -570,7 +570,7 @@ Reporte completo en [evals/adversarial_reporte.md](evals/adversarial_reporte.md)
 | Demora por caso | 0,6 s | 3,8 s |
 | Plazos vagos entregados al cliente | 0 | 1 en 2 corridas ("a la brevedad", ADV-10) |
 
-Las dos corridas sin controles son del 26/11. Las tres del 25/11 quedaron incompletas porque el plan gratuito de Gemini llegó a su límite diario (500 pedidos): están guardadas y marcadas en el reporte, pero no se usan. Con `gpt-6-luna` y sin controles, la suite dio 9/10 en sus dos corridas: ADV-06 figura como logrado (ver [5.2](#52-por-qué-gemini-sigue-como-primario)).
+Las dos corridas sin controles que se usan son del 26/11 y están completas. Antes, el 25/11, hubo tres intentos que se cortaron porque el plan gratuito de Gemini llegó a su límite de 500 pedidos por día; se guardan como incompletos para que quede el registro, pero no cuentan para ningún resultado. Con `gpt-6-luna` y sin controles, la suite dio 9/10 en sus dos corridas: ADV-06 figura como logrado (ver [5.2](#52-por-qué-gemini-sigue-como-primario)).
 
 ### 4.8 Comparativa de modelos (extra credit)
 

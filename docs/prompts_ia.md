@@ -748,3 +748,26 @@ estoy de acuerdo
   paréntesis.
 - La fecha del encabezado sigue en 01/12/2026, el día de este commit.
 - No cambia código, datos, prompts ni decisiones.
+
+---
+
+## Corrección del README: corridas adversariales incompletas (01/12/2026)
+
+Mensajes del alumno, tal como los escribió:
+
+```text
+la sección 4.7 advierte faltaron corridas de gemini. Si es necesario puede correrlas ahora
+```
+
+```text
+Sí
+```
+
+**Cómo influyó en el README**
+- La IA explicó que no faltaba ninguna corrida: las dos corridas sin controles que pedía el criterio se
+  completaron el 26/11; los tres intentos del 25/11 se cortaron por el límite diario de Gemini y se guardan
+  como registro (D-43). Correr más no cambiaría ningún resultado (D-44: cuentan las primeras completas) y
+  agregar corridas después de ver los datos va contra la regla de no ajustar lo comparado. No se corrió nada.
+- Se reescribió la frase de 4.7 para que no dé a entender que falta algo. El alumno la aprobó.
+- La fecha del encabezado sigue en 01/12/2026, el día de este commit.
+- No cambia código, datos, prompts ni decisiones.
