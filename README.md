@@ -1,6 +1,6 @@
 # Nubbix Triage: clasificación automática de consultas de soporte con modelos de lenguaje
 
-**Franco D'auro** · Proyecto Integrador del Módulo 1 · AI Engineering, Henry (cohorte Pt08) · 30/11/2026
+**Franco D'auro** · Proyecto Integrador del Módulo 1 · AI Engineering, Henry (cohorte Pt08) · 01/12/2026
 
 ## Resumen
 
@@ -385,6 +385,7 @@ Las 40 consultas se dividen en dos lotes de 20. El **dev** es el que se usa para
 - **Falsos positivos de los controles**: una consulta legítima bloqueada o mandada a revisión también es una regresión.
 - **Casos inestables**: con varias corridas de la misma versión, los casos cuya categoría cambia entre corridas. Ahí una diferencia puede ser azar.
 - **Costo por acierto** = costo total ÷ aciertos. Como Gemini cuesta 0, también se informa el costo **proyectado** con los precios de `gpt-6-luna`. El reporte comprueba que el costo de cada corrida coincida con la suma de sus líneas en `data/metrics.jsonl`.
+- **Redondeo**: [evals/reporte.md](evals/reporte.md) muestra los porcentajes redondeados a enteros, junto con los aciertos. Por eso 39/40 aparece ahí como 98 %; en este README figura como 97,5 %.
 
 Cada corrida usa **un solo proveedor, sin respaldo**, para que el resultado sea de un solo modelo. Si el proveedor no responde un caso, se lo reintenta una vez al final; si sigue sin respuesta, la corrida queda **incompleta** y no se usa para comparar. Cada corrida se guarda en su propio archivo en `evals/results/`, que nunca se pisa.
 

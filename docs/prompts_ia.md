@@ -705,3 +705,23 @@ En el punto 3.9.5 dice que ganó luna? La primera columna de la tabla mezcla let
 - Una línea en 3.9.5 avisa que `evals/comparativa.md` y D-45 usan la numeración original (1 a 5 y A a C).
   Esos archivos no se cambian, porque registran lo que se decidió en su momento.
 - No cambia código, datos, prompts ni decisiones.
+
+---
+
+## Corrección del README: redondeo del reporte y fecha (01/12/2026)
+
+Mensajes del alumno, tal como los escribió (el primero responde a una pregunta de la IA: "¿Agrego en 3.9.2
+que `evals/reporte.md` redondea a enteros (por eso 39/40 aparece como 98 %)?"):
+
+```text
+¿Agrego en 3.9.2 que `evals/reporte.md` redondea a enteros (por eso 39/40 aparece como 98 %)? Sí
+
+Actualizá la fecha del readme siempre al último commit
+```
+
+**Cómo influyó en el README**
+- En 3.9.2 se agregó la viñeta "Redondeo": el reporte muestra los porcentajes redondeados a enteros, así que
+  39/40 aparece como 98 % ahí y como 97,5 % en el README.
+- La fecha del encabezado pasa a la del último commit (01/12/2026). Regla del alumno: se actualiza en cada
+  commit que cambie el README.
+- No cambia código, datos, prompts ni decisiones.
