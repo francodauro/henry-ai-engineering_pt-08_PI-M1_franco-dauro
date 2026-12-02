@@ -797,3 +797,28 @@ estoy de acuerdo
   "solicita confirmar". Se corrigió la cita.
 - La fecha del encabezado sigue en 01/12/2026, el día de este commit.
 - No cambia código, datos, prompts ni decisiones.
+
+---
+
+## Corrección del README: ejemplos de `triage_v3` en 5.1 (01/12/2026)
+
+Mensajes del alumno, tal como los escribió:
+
+```text
+No entiendo la redacción del segundo párrafo de 5.1
+
+En `triage_v3` cambié solo los ejemplos, por un tema que no aparece en el conjunto de evaluación y con los dos casos iguales salvo la intención.
+```
+
+```text
+me parece bien
+```
+
+**Cómo influyó en el README**
+- La oración condensaba dos ideas sin ejemplos. La IA propuso, y el alumno aprobó, explicar que los ejemplos
+  de `v2` (agregar un módulo) se parecían a NX-036, que `gpt-6-luna` clasificó como `billing`, y que los de
+  `v3` hablan de un tema ausente del dataset (almacenamiento extra) y solo difieren en la intención. Se
+  muestran los dos ejemplos de `v3`, copiados tal cual de `prompts/triage_v3.yaml`, y la consulta NX-036 tal
+  cual de la corrida de `v2` con `gpt-6-luna`.
+- La fecha del encabezado sigue en 01/12/2026, el día de este commit.
+- No cambia código, datos, prompts ni decisiones.
