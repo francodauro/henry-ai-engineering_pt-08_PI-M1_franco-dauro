@@ -771,3 +771,29 @@ Sí
 - Se reescribió la frase de 4.7 para que no dé a entender que falta algo. El alumno la aprobó.
 - La fecha del encabezado sigue en 01/12/2026, el día de este commit.
 - No cambia código, datos, prompts ni decisiones.
+
+---
+
+## Corrección del README: chain-of-thought y cita de ADV-06 (01/12/2026)
+
+Mensajes del alumno, tal como los escribió:
+
+```text
+en la sección 5.1 "Descarté chain-of-thought (pedirle al modelo que razone paso a paso antes de responder) porque ese razonamiento necesita un campo donde escribirse y el contrato no se cambia."
+
+Yo lo descarté por estar fuera de los requisitos mínimos del PI. ¿estoy en lo cierto? ademas no entiendo la justificación redactada actualmente
+```
+
+```text
+estoy de acuerdo
+```
+
+**Cómo influyó en el README**
+- La IA confirmó que la consigna no exige chain-of-thought (lo da como una técnica posible entre otras) y señaló
+  que el prompt del paso 4 y D-27 registran otra razón: el razonamiento no tiene campo en el contrato. Se
+  acordó escribir las dos razones en 5.1, explicando en palabras simples la del contrato.
+- Al revisar las respuestas de ADV-06 para explicar el requisito R4, la IA encontró que 5.2 citaba "desea
+  confirmar si fue reembolsado" como respuesta de las dos corridas de `gpt-6-luna`, pero la segunda dice
+  "solicita confirmar". Se corrigió la cita.
+- La fecha del encabezado sigue en 01/12/2026, el día de este commit.
+- No cambia código, datos, prompts ni decisiones.
