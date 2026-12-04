@@ -822,3 +822,50 @@ me parece bien
   cual de la corrida de `v2` con `gpt-6-luna`.
 - La fecha del encabezado sigue en 01/12/2026, el día de este commit.
 - No cambia código, datos, prompts ni decisiones.
+
+---
+
+## Corrección del README: instalación probada desde un clon limpio (04/12/2026)
+
+El alumno probó el repo desde un clon limpio en su PC, siguiendo el README. Dos pasos fallaron: `python -m venv
+.venv` no creó `Scripts\Activate.ps1`, porque `python` era el Python de Inkscape (compilado con MSYS2/MinGW, que
+arma el entorno con la estructura de Linux), y `pip install` fue bloqueado por una política de control de
+aplicaciones de Windows 11. Con `py -3.12 -m venv .venv` y `python -m pip install` todo funcionó (consulta normal,
+`--detalle`, `--prompt v1`, OpenAI forzado y ataque bloqueado con código 6). Mensajes del alumno, tal como los
+escribió (se omiten las salidas de la terminal que pegó):
+
+```text
+Dónde se ven los códigos de salida de la tabla de la sección 1.5 del readme?
+```
+
+```text
+Considerando los problemas que tuve para hacer andar el clon desde cero, ¿está bien la instrucción del readme para que el revisor vea mi proyecto?
+```
+
+```text
+Entiendo que esta propuesta de edición al readme es sólo válida para mi computadora en particular. Porque si el revisor tiene 20 versiones de python muy similares en su PC, se enfrentará a otros desafíos ¿estoy en lo correcto?
+```
+
+```text
+Y cual era el problema de usar el python de inkscape? Por qué no funcionaba?
+```
+
+```text
+Entonces para qué forzar una versión de python en el readme si el problema es el tipo de instalación de la versión de python
+```
+
+```text
+Estoy de acuerdo. Se aclara en el readme que todo el tutorial es para windows con un tipo de instalación de python particular?
+```
+
+**Cómo influyó en el README**
+- La IA propuso primero `py -3.12`. El alumno señaló que el problema era el tipo de instalación y no la versión;
+  se acordó `py -m venv .venv` (el lanzador `py` usa un Python instalado oficialmente) y declarar en Requisitos
+  las versiones probadas (3.12 y 3.13), con la opción `py -3.12` / `py -3.13` para quien tenga varias.
+- Paso 3: `python -m pip install` en lugar de `pip install`.
+- Una frase al comienzo de la sección 1 aclara que las instrucciones son para Windows 11, PowerShell y Python de
+  python.org, y una línea al final de 1.2 da los comandos para Mac y Linux.
+- 1.5 explica que el código de salida no se imprime y cómo verlo (`echo $LASTEXITCODE`).
+- 3.8 aclara que los avisos del programa llaman "compuerta" a los controles de entrada y de salida.
+- Fecha del encabezado: 04/12/2026.
+- No cambia código, datos, prompts ni decisiones.

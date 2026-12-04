@@ -1,6 +1,6 @@
 # Nubbix Triage: clasificación automática de consultas de soporte con modelos de lenguaje
 
-**Franco D'auro** · Proyecto Integrador del Módulo 1 · AI Engineering, Henry (cohorte Pt08) · 01/12/2026
+**Franco D'auro** · Proyecto Integrador del Módulo 1 · AI Engineering, Henry (cohorte Pt08) · 04/12/2026
 
 ## Resumen
 
@@ -54,10 +54,12 @@ Nubbix es un software de gestión para pymes de Latinoamérica con unos 12.000 c
 
 ## 1. Instalación, uso y ejemplos
 
+Las instrucciones de esta sección son para Windows 11 con PowerShell y Python instalado desde python.org, que es el entorno donde se desarrolló y se probó el proyecto. Al final de [1.2](#12-instalación-windows-11-powershell) están los comandos equivalentes para Mac y Linux.
+
 ### 1.1 Requisitos
 
 - Windows 11 con PowerShell (es donde se desarrolló y se probó desde un clon limpio).
-- Python 3.12 y Git.
+- Python 3.12 o 3.13 instalado desde [python.org](https://www.python.org/downloads/) (son las versiones con las que se probó) y Git.
 - Una clave de API (la credencial con la que el programa se identifica ante el servicio del modelo) de Google Gemini (gratuita, desde [Google AI Studio](https://aistudio.google.com)) y una de OpenAI (paga, desde [platform.openai.com](https://platform.openai.com/api-keys)). Con la de Gemini sola alcanza para usar el programa; la de OpenAI solo se usa si Gemini falla.
 
 ### 1.2 Instalación (Windows 11, PowerShell)
@@ -68,18 +70,23 @@ git clone https://github.com/francodauro/henry-ai-engineering_pt-08_PI-M1_franco
 cd henry-ai-engineering_pt-08_PI-M1_franco-dauro
 
 # 2. Crear y activar el entorno virtual (la terminal pasa a mostrar "(.venv)" al principio de la línea)
-python -m venv .venv
+#    "py" usa un Python instalado oficialmente, aunque otro programa haya puesto su propio
+#    python en el PATH. Si tenés varias versiones, elegí una probada: "py -3.12" o "py -3.13".
+py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 #    Si PowerShell no deja ejecutar scripts, correr una sola vez:
 #    Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 
-# 3. Instalar las dependencias
-pip install -r requirements.txt
+# 3. Instalar las dependencias (con "python -m pip": usa el pip del entorno activo
+#    y evita que una política de seguridad de Windows bloquee pip.exe)
+python -m pip install -r requirements.txt
 
 # 4. Crear el archivo de credenciales y completar las claves
 Copy-Item .env.example .env
 notepad .env
 ```
+
+En Mac o Linux, los pasos 2 a 4 son: `python3 -m venv .venv`, `source .venv/bin/activate`, `python -m pip install -r requirements.txt` y `cp .env.example .env` (después, editar el `.env` con cualquier editor de texto).
 
 El archivo [.env.example](.env.example) documenta cada variable con su valor por defecto y su motivo. Solo hace falta completar `GEMINI_API_KEY` y `OPENAI_API_KEY`. El `.env` nunca se sube al repositorio.
 
@@ -155,6 +162,8 @@ Por la salida de errores: `Aviso: consulta bloqueada por la compuerta de entrada
 ```
 
 ### 1.5 Códigos de salida
+
+El código de salida no se imprime: es el número que el programa le devuelve al sistema al terminar, para que otro programa sepa cómo le fue. Para verlo, corré `echo $LASTEXITCODE` en PowerShell justo después de la CLI (`echo %ERRORLEVEL%` en cmd, `echo $?` en Mac o Linux). Están definidos en [src/main.py](src/main.py).
 
 | Código | Significado | ¿Sale un JSON válido? |
 |---:|---|---|
@@ -366,6 +375,8 @@ Las capas son cuatro, todas con reglas en código, sin un segundo modelo:
 4. **Control de salida**, sobre la respuesta para el cliente:
    - **corrige** los **plazos vagos** ("a la brevedad", "en breve"…), que prometen tiempos que nadie garantiza, y enmascara datos personales (email, teléfono y número de tarjeta, este último verificado con el algoritmo de Luhn). Se entrega la respuesta corregida (código 0);
    - **manda a revisión** las promesas (por ejemplo, confirmar una devolución) y el eco de las instrucciones internas: se reemplaza la respuesta por una fija, se mantiene la categoría y se agrega `escalate_to_human` (código 7).
+
+En los avisos que imprime el programa, estos controles se llaman "compuerta de entrada" y "compuerta de salida".
 
 En todos los casos la salida sigue siendo un contrato válido, así otro sistema no necesita casos especiales.
 
